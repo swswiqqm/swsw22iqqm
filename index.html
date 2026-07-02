@@ -1,0 +1,1650 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фотоархив. Индустриальный туризм</title>
+    <style>
+        /* ===== Общие стили ===== */
+<a href="https://google.com">Перейти на Google</a>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            font-family: Impact, sans-serif;
+            background: #C3B091;
+            color: #1a1a1a;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            color: #C3B091;
+            font-size: 2rem;
+            text-align: center;
+            padding: 2rem;
+        }
+        #splash-screen h1 {
+            margin-bottom: 2rem;
+            font-weight: normal;
+            letter-spacing: 2px;
+        }
+        #splash-screen button {
+            padding: 1rem 3rem;
+            font-size: 1.5rem;
+            font-family: Impact, sans-serif;
+            background: #C3B091;
+            color: #1a1a1a;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        #splash-screen button:hover {
+            background: #a89b7a;
+            transform: scale(1.05);
+        }
+
+        #main-app {
+            display: none;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        .header {
+            background: #1a1a1a;
+            color: #C3B091;
+            padding: 0.5rem 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: normal;
+            letter-spacing: 1px;
+            margin-right: 1rem;
+        }
+        .header-cover {
+            flex: 1;
+            min-width: 200px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+        .header-cover img {
+            max-height: 120px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 6px;
+            background: #2b2b2b;
+        }
+        .cover-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-left: 1rem;
+            flex-wrap: wrap;
+        }
+        .cover-actions button {
+            background: #C3B091;
+            color: #1a1a1a;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-family: Impact, sans-serif;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        .cover-actions button:hover {
+            background: #a89b7a;
+        }
+
+        .app-body {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        nav {
+            background: #1a1a1a;
+            color: #C3B091;
+            width: 200px;
+            flex-shrink: 0;
+            padding: 1rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            overflow-y: auto;
+        }
+        nav .nav-item {
+            padding: 0.8rem 1.5rem;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.2s;
+            border-left: 4px solid transparent;
+        }
+        nav .nav-item:hover {
+            background: #2b2b2b;
+        }
+        nav .nav-item.active {
+            background: #2b2b2b;
+            border-left-color: #C3B091;
+        }
+
+        #content {
+            flex: 1;
+            background: #C3B091;
+            padding: 1rem 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Лента */
+        .feed-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .post-form {
+            background: #e8dccc;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+        .post-form textarea {
+            width: 100%;
+            height: 80px;
+            font-family: Impact, sans-serif;
+            padding: 0.5rem;
+            border: 2px solid #1a1a1a;
+            border-radius: 4px;
+            background: #fff8f0;
+            resize: vertical;
+            font-size: 1rem;
+        }
+        .post-form .photo-upload-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.5rem 0;
+        }
+        .post-form .photo-upload-area .preview-item {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            border: 2px solid #1a1a1a;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .post-form .photo-upload-area .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .post-form .photo-upload-area .preview-item .remove-photo {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            background: #1a1a1a;
+            color: #C3B091;
+            border: none;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 14px;
+            line-height: 20px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .post-form .form-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+        .post-form .form-actions button {
+            background: #1a1a1a;
+            color: #C3B091;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            font-family: Impact, sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .post-form .form-actions button:hover {
+            background: #2b2b2b;
+        }
+
+        .post-item {
+            background: #e8dccc;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+        .post-item .post-text {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            white-space: pre-wrap;
+        }
+        .post-item .post-images {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .post-item .post-images img {
+            max-width: 150px;
+            max-height: 150px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid #1a1a1a;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .post-item .post-images img:hover {
+            opacity: 0.8;
+            transform: scale(1.02);
+        }
+        .post-item .delete-post {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: #1a1a1a;
+            color: #C3B091;
+            border: none;
+            border-radius: 4px;
+            padding: 0.2rem 0.6rem;
+            cursor: pointer;
+            font-family: Impact, sans-serif;
+        }
+        .post-item .delete-post:hover {
+            background: #3a3a3a;
+        }
+
+        /* Вкладки */
+        .tab-content {
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+            flex: 1;
+        }
+        .tab-content.active {
+            display: flex;
+        }
+
+        .tab-header {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 0.5rem;
+        }
+        .tab-header button {
+            background: #1a1a1a;
+            color: #C3B091;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            font-family: Impact, sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .tab-header button:hover {
+            background: #2b2b2b;
+        }
+
+        .album-list,
+        .link-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .album-item,
+        .link-item {
+            background: #e8dccc;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .album-item .album-name {
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        .album-item .album-name:hover {
+            text-decoration: underline;
+        }
+        .album-item .delete-album,
+        .link-item .delete-link {
+            background: #1a1a1a;
+            color: #C3B091;
+            border: none;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: Impact, sans-serif;
+        }
+
+        .album-detail {
+            background: #e8dccc;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 0.5rem;
+        }
+        .album-detail .photo-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.5rem 0;
+        }
+        .album-detail .photo-grid .photo-item {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            border: 2px solid #1a1a1a;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .album-detail .photo-grid .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .album-detail .photo-grid .photo-item img:hover {
+            opacity: 0.8;
+            transform: scale(1.05);
+        }
+        .album-detail .photo-grid .photo-item .remove-photo {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            background: #1a1a1a;
+            color: #C3B091;
+            border: none;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 14px;
+            line-height: 20px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .album-detail .album-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+        .album-detail .album-actions button {
+            background: #1a1a1a;
+            color: #C3B091;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            font-family: Impact, sans-serif;
+            cursor: pointer;
+        }
+        .album-detail .album-actions button:hover {
+            background: #2b2b2b;
+        }
+
+        /* Ссылки */
+        .link-form {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        .link-form input {
+            padding: 0.4rem;
+            font-family: Impact, sans-serif;
+            border: 2px solid #1a1a1a;
+            border-radius: 4px;
+            background: #fff8f0;
+            flex: 1;
+            min-width: 150px;
+        }
+        .link-form button {
+            background: #1a1a1a;
+            color: #C3B091;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            font-family: Impact, sans-serif;
+            cursor: pointer;
+        }
+        .link-form button:hover {
+            background: #2b2b2b;
+        }
+
+        /* Карта */
+        .map-container {
+            flex: 1;
+            min-height: 300px;
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 2px solid #1a1a1a;
+            border-radius: 8px;
+        }
+
+        /* Выход */
+        .logout-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+        .logout-container button {
+            padding: 1rem 3rem;
+            font-size: 1.5rem;
+            font-family: Impact, sans-serif;
+            background: #1a1a1a;
+            color: #C3B091;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .logout-container button:hover {
+            background: #2b2b2b;
+            transform: scale(1.05);
+        }
+
+        /* Модальное окно */
+        #photo-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            cursor: default;
+            user-select: none;
+        }
+        #photo-modal .modal-close {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            font-size: 50px;
+            color: white;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: sans-serif;
+            transition: 0.2s;
+            z-index: 10001;
+            line-height: 1;
+        }
+        #photo-modal .modal-close:hover {
+            color: #aaa;
+            transform: scale(1.2);
+        }
+        #photo-modal .modal-image {
+            max-width: 90%;
+            max-height: 80%;
+            object-fit: contain;
+            cursor: default;
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            pointer-events: none;
+        }
+        #photo-modal .modal-counter {
+            color: #ddd;
+            font-size: 1.2rem;
+            margin-top: 0.8rem;
+            font-family: Impact, sans-serif;
+            letter-spacing: 1px;
+            background: rgba(0,0,0,0.4);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+        }
+        /* Стрелки */
+        .modal-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 60px;
+            color: rgba(255,255,255,0.6);
+            background: rgba(0,0,0,0.3);
+            border: none;
+            cursor: pointer;
+            padding: 0 20px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 10px;
+            transition: 0.2s;
+            z-index: 10001;
+            font-family: sans-serif;
+        }
+        .modal-arrow:hover {
+            color: white;
+            background: rgba(0,0,0,0.6);
+        }
+        .modal-arrow-left {
+            left: 20px;
+        }
+        .modal-arrow-right {
+            right: 20px;
+        }
+        .modal-arrow.disabled {
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                width: 150px;
+            }
+            .header h1 {
+                font-size: 1.2rem;
+            }
+            .header-cover img {
+                max-height: 80px;
+            }
+            .modal-arrow {
+                font-size: 40px;
+                height: 60px;
+                line-height: 60px;
+                padding: 0 12px;
+            }
+            .modal-arrow-left {
+                left: 5px;
+            }
+            .modal-arrow-right {
+                right: 5px;
+            }
+            #photo-modal .modal-close {
+                top: 15px;
+                right: 20px;
+                font-size: 40px;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+        .mt-1 {
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ЗАГРУЗОЧНЫЙ ЭКРАН -->
+    <div id="splash-screen">
+        <h1>Добро пожаловать на пробный сайт</h1>
+        <button id="login-btn">Войти</button>
+    </div>
+
+    <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
+    <div id="main-app">
+        <!-- Шапка -->
+        <header class="header">
+            <h1>Фотоархив. Индустриальный туризм</h1>
+            <div class="header-cover">
+                <img id="cover-image" src="" alt="Обложка">
+                <div class="cover-actions">
+                    <button id="upload-cover-btn">Загрузить обложку</button>
+                    <button id="remove-cover-btn">Удалить обложку</button>
+                </div>
+                <input type="file" id="cover-file-input" accept="image/*" style="display:none">
+            </div>
+        </header>
+
+        <!-- Тело -->
+        <div class="app-body">
+            <!-- Боковое меню -->
+            <nav id="sidebar">
+                <div class="nav-item active" data-tab="home">Главная</div>
+                <div class="nav-item" data-tab="photo">Фото</div>
+                <div class="nav-item" data-tab="video">Видео</div>
+                <div class="nav-item" data-tab="map">Карта</div>
+                <div class="nav-item" data-tab="links">Ссылки</div>
+                <div class="nav-item" data-tab="logout">Выйти</div>
+            </nav>
+
+            <!-- Основной контент -->
+            <div id="content">
+                <!-- Вкладка "Главная" (лента) -->
+                <div id="tab-home" class="tab-content active">
+                    <div class="feed-container">
+                        <div class="post-form">
+                            <textarea id="post-text" placeholder="Введите текст поста..."></textarea>
+                            <div class="photo-upload-area" id="post-photo-preview"></div>
+                            <div class="form-actions">
+                                <button id="upload-photo-btn">Загрузить фото</button>
+                                <button id="publish-post-btn">Опубликовать</button>
+                            </div>
+                            <input type="file" id="post-file-input" accept="image/*" multiple style="display:none">
+                        </div>
+                        <div id="feed-posts"></div>
+                    </div>
+                </div>
+
+                <!-- Вкладка "Фото" -->
+                <div id="tab-photo" class="tab-content">
+                    <div class="tab-header">
+                        <button id="create-album-btn">Создать альбом</button>
+                    </div>
+                    <div id="album-list" class="album-list"></div>
+                    <div id="album-detail-container"></div>
+                </div>
+
+                <!-- Вкладка "Видео" -->
+                <div id="tab-video" class="tab-content">
+                    <div class="tab-header">
+                        <button id="create-video-album-btn">Создать видеоальбом</button>
+                    </div>
+                    <div id="video-album-list" class="album-list"></div>
+                    <div id="video-album-detail-container"></div>
+                </div>
+
+                <!-- Вкладка "Карта" -->
+                <div id="tab-map" class="tab-content">
+                    <div class="map-container">
+                        <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d387193.305935303!2d-74.25986602535143!3d40.69714941765253!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2sru!4v1740000000000"
+                        allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- Вкладка "Ссылки" -->
+            <div id="tab-links" class="tab-content">
+                <div class="link-form">
+                    <input type="text" id="link-title" placeholder="Название ссылки">
+                    <input type="url" id="link-url" placeholder="URL">
+                    <button id="add-link-btn">Добавить</button>
+                </div>
+                <div id="link-list" class="link-list"></div>
+            </div>
+
+            <!-- Вкладка "Выйти" -->
+            <div id="tab-logout" class="tab-content">
+                <div class="logout-container">
+                    <button id="logout-btn">Выйти с сайта</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ДЛЯ ФОТО -->
+<div id="photo-modal">
+    <button class="modal-close" id="modal-close-btn">&times;</button>
+    <button class="modal-arrow modal-arrow-left" id="modal-prev">&#10094;</button>
+    <button class="modal-arrow modal-arrow-right" id="modal-next">&#10095;</button>
+    <img class="modal-image" id="modal-image" src="" alt="Просмотр фото">
+    <div class="modal-counter" id="modal-counter"></div>
+</div>
+
+<script>
+    (function() {
+        'use strict';
+
+        // ---------- IndexedDB ----------
+        const DB_NAME = 'PhotoArchiveDB';
+        const DB_VERSION = 2;
+        let db = null;
+
+        function openDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+                request.onupgradeneeded = function(e) {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains('posts')) {
+                        db.createObjectStore('posts', { keyPath: 'id' });
+                    }
+                    if (!db.objectStoreNames.contains('photoAlbums')) {
+                        db.createObjectStore('photoAlbums', { keyPath: 'id' });
+                    }
+                    if (!db.objectStoreNames.contains('videoAlbums')) {
+                        db.createObjectStore('videoAlbums', { keyPath: 'id' });
+                    }
+                    if (!db.objectStoreNames.contains('links')) {
+                        db.createObjectStore('links', { keyPath: 'id' });
+                    }
+                    if (!db.objectStoreNames.contains('cover')) {
+                        db.createObjectStore('cover', { keyPath: 'id' });
+                    }
+                };
+                request.onsuccess = function(e) {
+                    db = e.target.result;
+                    resolve(db);
+                };
+                request.onerror = function(e) {
+                    reject(e.target.error);
+                };
+            });
+        }
+
+        // CRUD
+        function getAll(storeName) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, 'readonly');
+                const store = tx.objectStore(storeName);
+                const req = store.getAll();
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function put(storeName, data) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, 'readwrite');
+                const store = tx.objectStore(storeName);
+                const req = store.put(data);
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function del(storeName, id) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, 'readwrite');
+                const store = tx.objectStore(storeName);
+                const req = store.delete(id);
+                req.onsuccess = () => resolve();
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function get(storeName, id) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, 'readonly');
+                const store = tx.objectStore(storeName);
+                const req = store.get(id);
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        // ---------- Данные приложения ----------
+        let posts = [];
+        let photoAlbums = [];
+        let videoAlbums = [];
+        let links = [];
+        let coverData = null;
+
+        let currentTab = 'home';
+        let postFiles = [];
+        let openedPhotoAlbumId = null;
+        let openedVideoAlbumId = null;
+
+        // ---------- DOM элементы ----------
+        const $ = (id) => document.getElementById(id);
+        const splash = $('splash-screen');
+        const mainApp = $('main-app');
+        const loginBtn = $('login-btn');
+        const coverImg = $('cover-image');
+        const coverFileInput = $('cover-file-input');
+        const uploadCoverBtn = $('upload-cover-btn');
+        const removeCoverBtn = $('remove-cover-btn');
+        const postText = $('post-text');
+        const postPhotoPreview = $('post-photo-preview');
+        const uploadPhotoBtn = $('upload-photo-btn');
+        const publishPostBtn = $('publish-post-btn');
+        const postFileInput = $('post-file-input');
+        const feedPosts = $('feed-posts');
+        const navItems = document.querySelectorAll('.nav-item');
+        const tabContents = {
+            home: $('tab-home'),
+            photo: $('tab-photo'),
+            video: $('tab-video'),
+            map: $('tab-map'),
+            links: $('tab-links'),
+            logout: $('tab-logout')
+        };
+        const createAlbumBtn = $('create-album-btn');
+        const albumListEl = $('album-list');
+        const albumDetailContainer = $('album-detail-container');
+        const createVideoAlbumBtn = $('create-video-album-btn');
+        const videoAlbumListEl = $('video-album-list');
+        const videoAlbumDetailContainer = $('video-album-detail-container');
+        const linkTitle = $('link-title');
+        const linkUrl = $('link-url');
+        const addLinkBtn = $('add-link-btn');
+        const linkListEl = $('link-list');
+        const logoutBtn = $('logout-btn');
+
+        // Модальное окно
+        const photoModal = $('photo-modal');
+        const modalImage = $('modal-image');
+        const modalCounter = $('modal-counter');
+        const modalPrev = $('modal-prev');
+        const modalNext = $('modal-next');
+        const modalCloseBtn = $('modal-close-btn');
+
+        // Состояние модального окна
+        let modalImages = []; // массив src
+        let modalIndex = 0;
+
+        // ---------- Инициализация ----------
+        async function initApp() {
+            try {
+                await openDB();
+                posts = await getAll('posts');
+                photoAlbums = await getAll('photoAlbums');
+                videoAlbums = await getAll('videoAlbums');
+                links = await getAll('links');
+                const coverRecord = await get('cover', 'cover');
+                if (coverRecord) {
+                    coverData = coverRecord.data;
+                }
+
+                const loggedIn = localStorage.getItem('loggedIn') === 'true';
+                if (loggedIn) {
+                    showMainApp();
+                } else {
+                    showSplash();
+                }
+
+                renderAll();
+                attachEventListeners();
+                setupModal();
+
+            } catch (err) {
+                console.error('Ошибка инициализации:', err);
+                alert('Не удалось загрузить данные. Проверьте консоль.');
+            }
+        }
+
+        function showSplash() {
+            splash.style.display = 'flex';
+            mainApp.style.display = 'none';
+        }
+
+        function showMainApp() {
+            splash.style.display = 'none';
+            mainApp.style.display = 'flex';
+            localStorage.setItem('loggedIn', 'true');
+        }
+
+        // ---------- Рендеринг ----------
+        function renderAll() {
+            renderCover();
+            renderPosts();
+            renderAlbums();
+            renderVideoAlbums();
+            renderLinks();
+            switchTab(currentTab);
+        }
+
+        function renderCover() {
+            if (coverData) {
+                coverImg.src = coverData;
+                coverImg.style.display = 'block';
+            } else {
+                coverImg.src = '';
+                coverImg.style.display = 'none';
+            }
+        }
+
+        function renderPosts() {
+            if (posts.length === 0) {
+                feedPosts.innerHTML = '<p style="color:#1a1a1a; font-size:1.2rem;">Пока нет постов. Создайте первый!</p>';
+                return;
+            }
+            let html = '';
+            const sorted = [...posts].sort((a, b) => b.timestamp - a.timestamp);
+            for (const post of sorted) {
+                html += `<div class="post-item" data-id="${post.id}">
+                            <button class="delete-post" data-id="${post.id}">✕</button>
+                            <div class="post-text">${escapeHtml(post.text)}</div>
+                            <div class="post-images">`;
+                if (post.images && post.images.length) {
+                    for (let i = 0; i < post.images.length; i++) {
+                        html += `<img src="${post.images[i]}" alt="фото" data-postid="${post.id}" data-index="${i}" class="post-photo">`;
+                    }
+                }
+                html += `</div></div>`;
+            }
+            feedPosts.innerHTML = html;
+
+            // Удаление постов
+            document.querySelectorAll('.delete-post').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.dataset.id;
+                    deletePost(id);
+                });
+            });
+
+            // Клик по фото в посте
+            document.querySelectorAll('.post-photo').forEach(img => {
+                img.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const postId = this.dataset.postid;
+                    const index = parseInt(this.dataset.index);
+                    const post = posts.find(p => p.id === postId);
+                    if (post && post.images && post.images.length) {
+                        openPhotoModal(post.images, index);
+                    }
+                });
+            });
+        }
+
+        function renderAlbums() {
+            if (photoAlbums.length === 0) {
+                albumListEl.innerHTML = '<p>Нет альбомов. Создайте первый!</p>';
+            } else {
+                let html = '';
+                for (const album of photoAlbums) {
+                    html += `<div class="album-item" data-id="${album.id}">
+                                <span class="album-name" data-id="${album.id}">${escapeHtml(album.name)}</span>
+                                <button class="delete-album" data-id="${album.id}">Удалить</button>
+                            </div>`;
+                }
+                albumListEl.innerHTML = html;
+                document.querySelectorAll('.album-name').forEach(el => {
+                    el.addEventListener('click', function() {
+                        const id = this.dataset.id;
+                        openAlbum(id);
+                    });
+                });
+                document.querySelectorAll('.delete-album').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const id = this.dataset.id;
+                        deleteAlbum(id);
+                    });
+                });
+            }
+            if (openedPhotoAlbumId) {
+                const album = photoAlbums.find(a => a.id === openedPhotoAlbumId);
+                if (album) {
+                    renderAlbumDetail(album);
+                } else {
+                    openedPhotoAlbumId = null;
+                    albumDetailContainer.innerHTML = '';
+                }
+            } else {
+                albumDetailContainer.innerHTML = '';
+            }
+        }
+
+        function renderAlbumDetail(album) {
+            if (!album) return;
+            let html = `<div class="album-detail">
+                            <h3>${escapeHtml(album.name)}</h3>
+                            <div class="photo-grid">`;
+            if (album.photos && album.photos.length) {
+                for (let i = 0; i < album.photos.length; i++) {
+                    const photo = album.photos[i];
+                    html += `<div class="photo-item" data-index="${i}">
+                                <img src="${photo}" alt="фото" data-albumid="${album.id}" data-index="${i}" class="album-photo">
+                                <button class="remove-photo" data-index="${i}">✕</button>
+                            </div>`;
+                }
+            } else {
+                html += '<p>Фотографий нет.</p>';
+            }
+            html += `</div>
+                        <div class="album-actions">
+                            <button id="album-upload-photo-btn" data-id="${album.id}">Загрузить фото</button>
+                            <button id="album-close-btn">Закрыть альбом</button>
+                        </div>
+                        <input type="file" id="album-file-input" accept="image/*" multiple style="display:none">
+                    </div>`;
+            albumDetailContainer.innerHTML = html;
+
+            // Загрузка фото
+            const uploadBtn = document.getElementById('album-upload-photo-btn');
+            const fileInput = document.getElementById('album-file-input');
+            uploadBtn.addEventListener('click', function() {
+                fileInput.click();
+            });
+            fileInput.addEventListener('change', function(e) {
+                const files = e.target.files;
+                if (files.length) {
+                    handleAlbumFileUpload(album.id, files);
+                }
+                fileInput.value = '';
+            });
+
+            document.getElementById('album-close-btn').addEventListener('click', function() {
+                openedPhotoAlbumId = null;
+                renderAlbums();
+            });
+
+            // Удаление фото
+            document.querySelectorAll('.photo-item .remove-photo').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = parseInt(this.dataset.index);
+                    removePhotoFromAlbum(album.id, index);
+                });
+            });
+
+            // Клик по фото в альбоме
+            document.querySelectorAll('.album-photo').forEach(img => {
+                img.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const albumId = this.dataset.albumid;
+                    const index = parseInt(this.dataset.index);
+                    const album = photoAlbums.find(a => a.id === albumId);
+                    if (album && album.photos && album.photos.length) {
+                        openPhotoModal(album.photos, index);
+                    }
+                });
+            });
+        }
+
+        function renderVideoAlbums() {
+            if (videoAlbums.length === 0) {
+                videoAlbumListEl.innerHTML = '<p>Нет видеоальбомов. Создайте первый!</p>';
+            } else {
+                let html = '';
+                for (const album of videoAlbums) {
+                    html += `<div class="album-item" data-id="${album.id}">
+                                <span class="video-album-name" data-id="${album.id}">${escapeHtml(album.name)}</span>
+                                <button class="delete-video-album" data-id="${album.id}">Удалить</button>
+                            </div>`;
+                }
+                videoAlbumListEl.innerHTML = html;
+                document.querySelectorAll('.video-album-name').forEach(el => {
+                    el.addEventListener('click', function() {
+                        const id = this.dataset.id;
+                        openVideoAlbum(id);
+                    });
+                });
+                document.querySelectorAll('.delete-video-album').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const id = this.dataset.id;
+                        deleteVideoAlbum(id);
+                    });
+                });
+            }
+            if (openedVideoAlbumId) {
+                const album = videoAlbums.find(a => a.id === openedVideoAlbumId);
+                if (album) {
+                    renderVideoAlbumDetail(album);
+                } else {
+                    openedVideoAlbumId = null;
+                    videoAlbumDetailContainer.innerHTML = '';
+                }
+            } else {
+                videoAlbumDetailContainer.innerHTML = '';
+            }
+        }
+
+        function renderVideoAlbumDetail(album) {
+            if (!album) return;
+            let html = `<div class="album-detail">
+                            <h3>${escapeHtml(album.name)}</h3>
+                            <div class="photo-grid">`;
+            if (album.videos && album.videos.length) {
+                for (let i = 0; i < album.videos.length; i++) {
+                    const videoData = album.videos[i];
+                    html += `<div class="photo-item" data-index="${i}">
+                                <video src="${videoData}" controls style="width:100%;height:100%;object-fit:cover;"></video>
+                                <button class="remove-video" data-index="${i}">✕</button>
+                            </div>`;
+                }
+            } else {
+                html += '<p>Видео нет.</p>';
+            }
+            html += `</div>
+                        <div class="album-actions">
+                            <button id="video-album-upload-btn" data-id="${album.id}">Загрузить видео</button>
+                            <button id="video-album-close-btn">Закрыть альбом</button>
+                        </div>
+                        <input type="file" id="video-album-file-input" accept="video/*" multiple style="display:none">
+                    </div>`;
+            videoAlbumDetailContainer.innerHTML = html;
+
+            const uploadBtn = document.getElementById('video-album-upload-btn');
+            const fileInput = document.getElementById('video-album-file-input');
+            uploadBtn.addEventListener('click', function() {
+                fileInput.click();
+            });
+            fileInput.addEventListener('change', function(e) {
+                const files = e.target.files;
+                if (files.length) {
+                    handleVideoAlbumUpload(album.id, files);
+                }
+                fileInput.value = '';
+            });
+
+            document.getElementById('video-album-close-btn').addEventListener('click', function() {
+                openedVideoAlbumId = null;
+                renderVideoAlbums();
+            });
+
+            document.querySelectorAll('.remove-video').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = parseInt(this.dataset.index);
+                    removeVideoFromAlbum(album.id, index);
+                });
+            });
+        }
+
+        function renderLinks() {
+            if (links.length === 0) {
+                linkListEl.innerHTML = '<p>Ссылок пока нет.</p>';
+                return;
+            }
+            let html = '';
+            for (const link of links) {
+                html += `<div class="link-item" data-id="${link.id}">
+                            <a href="${escapeHtml(link.url)}" target="_blank">${escapeHtml(link.title)}</a>
+                            <button class="delete-link" data-id="${link.id}">Удалить</button>
+                        </div>`;
+            }
+            linkListEl.innerHTML = html;
+            document.querySelectorAll('.delete-link').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.dataset.id;
+                    deleteLink(id);
+                });
+            });
+        }
+
+        // ---------- Навигация ----------
+        function switchTab(tab) {
+            currentTab = tab;
+            for (const key in tabContents) {
+                tabContents[key].classList.remove('active');
+            }
+            if (tabContents[tab]) {
+                tabContents[tab].classList.add('active');
+            }
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.tab === tab) {
+                    item.classList.add('active');
+                }
+            });
+            if (tab === 'photo') {
+                if (openedPhotoAlbumId) {
+                    const album = photoAlbums.find(a => a.id === openedPhotoAlbumId);
+                    if (album) renderAlbumDetail(album);
+                }
+            }
+            if (tab === 'video') {
+                if (openedVideoAlbumId) {
+                    const album = videoAlbums.find(a => a.id === openedVideoAlbumId);
+                    if (album) renderVideoAlbumDetail(album);
+                }
+            }
+        }
+
+        // ---------- Обработчики событий ----------
+        function attachEventListeners() {
+            loginBtn.addEventListener('click', function() {
+                showMainApp();
+                renderAll();
+            });
+
+            uploadCoverBtn.addEventListener('click', function() {
+                coverFileInput.click();
+            });
+            coverFileInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    if (file.size > 20 * 1024 * 1024) {
+                        alert('Файл превышает 20 МБ');
+                        coverFileInput.value = '';
+                        return;
+                    }
+                    const reader = new FileReader();
+                    reader.onload = function(ev) {
+                        coverData = ev.target.result;
+                        saveCover(coverData);
+                        renderCover();
+                    };
+                    reader.readAsDataURL(file);
+                }
+                coverFileInput.value = '';
+            });
+            removeCoverBtn.addEventListener('click', function() {
+                coverData = null;
+                saveCover(null);
+                renderCover();
+            });
+
+            uploadPhotoBtn.addEventListener('click', function() {
+                postFileInput.click();
+            });
+            postFileInput.addEventListener('change', function(e) {
+                const files = e.target.files;
+                if (files.length) {
+                    handlePostFiles(files);
+                }
+                postFileInput.value = '';
+            });
+
+            publishPostBtn.addEventListener('click', function() {
+                const text = postText.value.trim();
+                if (!text && postFiles.length === 0) {
+                    alert('Введите текст или загрузите фото');
+                    return;
+                }
+                const post = {
+                    id: Date.now().toString(),
+                    text: text,
+                    images: [...postFiles],
+                    timestamp: Date.now()
+                };
+                savePost(post);
+                postText.value = '';
+                postFiles = [];
+                renderPostPreview();
+                renderPosts();
+            });
+
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const tab = this.dataset.tab;
+                    if (tab === 'logout') {
+                        switchTab('logout');
+                        return;
+                    }
+                    switchTab(tab);
+                });
+            });
+
+            logoutBtn.addEventListener('click', function() {
+                localStorage.removeItem('loggedIn');
+                showSplash();
+                currentTab = 'home';
+                for (const key in tabContents) {
+                    tabContents[key].classList.remove('active');
+                }
+                tabContents.home.classList.add('active');
+                navItems.forEach(item => {
+                    item.classList.remove('active');
+                    if (item.dataset.tab === 'home') item.classList.add('active');
+                });
+                openedPhotoAlbumId = null;
+                openedVideoAlbumId = null;
+                renderAll();
+            });
+
+            createAlbumBtn.addEventListener('click', function() {
+                const name = prompt('Введите название альбома:');
+                if (name && name.trim()) {
+                    const album = {
+                        id: Date.now().toString(),
+                        name: name.trim(),
+                        photos: [],
+                        timestamp: Date.now()
+                    };
+                    saveAlbum(album);
+                }
+            });
+
+            createVideoAlbumBtn.addEventListener('click', function() {
+                const name = prompt('Введите название видеоальбома:');
+                if (name && name.trim()) {
+                    const album = {
+                        id: Date.now().toString(),
+                        name: name.trim(),
+                        videos: [],
+                        timestamp: Date.now()
+                    };
+                    saveVideoAlbum(album);
+                }
+            });
+
+            addLinkBtn.addEventListener('click', function() {
+                const title = linkTitle.value.trim();
+                const url = linkUrl.value.trim();
+                if (!title || !url) {
+                    alert('Заполните оба поля');
+                    return;
+                }
+                const link = {
+                    id: Date.now().toString(),
+                    title: title,
+                    url: url,
+                    timestamp: Date.now()
+                };
+                saveLink(link);
+                linkTitle.value = '';
+                linkUrl.value = '';
+            });
+        }
+
+        // ---------- Модальное окно ----------
+        function setupModal() {
+            // Закрытие
+            modalCloseBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                closePhotoModal();
+            });
+            photoModal.addEventListener('click', function(e) {
+                if (e.target === photoModal) {
+                    closePhotoModal();
+                }
+            });
+
+            // Стрелки
+            modalPrev.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (modalImages.length === 0) return;
+                modalIndex = (modalIndex - 1 + modalImages.length) % modalImages.length;
+                updateModalImage();
+            });
+            modalNext.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (modalImages.length === 0) return;
+                modalIndex = (modalIndex + 1) % modalImages.length;
+                updateModalImage();
+            });
+
+            // Клавиатура
+            document.addEventListener('keydown', function(e) {
+                if (photoModal.style.display !== 'flex') return;
+                if (e.key === 'Escape') {
+                    closePhotoModal();
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    modalPrev.click();
+                } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    modalNext.click();
+                }
+            });
+
+            // Скрывать/показывать стрелки если только одно фото
+        }
+
+        function openPhotoModal(images, index) {
+            if (!images || images.length === 0) return;
+            modalImages = images;
+            modalIndex = Math.min(Math.max(index, 0), images.length - 1);
+            updateModalImage();
+            photoModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+
+            // Обновим состояние стрелок (если одно фото – можно скрыть, но оставим активными, просто они не будут работать)
+            // Лучше показать их всегда, но они будут disabled если только одно фото - мы сделаем их полупрозрачными
+            if (modalImages.length <= 1) {
+                modalPrev.classList.add('disabled');
+                modalNext.classList.add('disabled');
+            } else {
+                modalPrev.classList.remove('disabled');
+                modalNext.classList.remove('disabled');
+            }
+        }
+
+        function closePhotoModal() {
+            photoModal.style.display = 'none';
+            document.body.style.overflow = '';
+            modalImages = [];
+            modalIndex = 0;
+            modalImage.src = '';
+            modalCounter.textContent = '';
+            modalPrev.classList.remove('disabled');
+            modalNext.classList.remove('disabled');
+        }
+
+        function updateModalImage() {
+            if (!modalImages.length) return;
+            modalImage.src = modalImages[modalIndex];
+            modalCounter.textContent = `${modalIndex+1} / ${modalImages.length}`;
+        }
+
+        // ---------- Работа с файлами для постов ----------
+        function handlePostFiles(files) {
+            const remaining = 9 - postFiles.length;
+            if (remaining <= 0) {
+                alert('Максимум 9 фото');
+                return;
+            }
+            const toLoad = Math.min(files.length, remaining);
+            let loaded = 0;
+            for (let i = 0; i < toLoad; i++) {
+                const file = files[i];
+                if (file.size > 20 * 1024 * 1024) {
+                    alert(`Файл ${file.name} превышает 20 МБ и будет пропущен.`);
+                    continue;
+                }
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    postFiles.push(e.target.result);
+                    loaded++;
+                    if (loaded === toLoad || (i === toLoad - 1)) {
+                        renderPostPreview();
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+            if (toLoad === 0) {
+                renderPostPreview();
+            }
+        }
+
+        function renderPostPreview() {
+            if (postFiles.length === 0) {
+                postPhotoPreview.innerHTML = '';
+                return;
+            }
+            let html = '';
+            for (let i = 0; i < postFiles.length; i++) {
+                html += `<div class="preview-item">
+                            <img src="${postFiles[i]}" alt="preview">
+                            <button class="remove-photo" data-index="${i}">✕</button>
+                        </div>`;
+            }
+            postPhotoPreview.innerHTML = html;
+            document.querySelectorAll('#post-photo-preview .remove-photo').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const idx = parseInt(this.dataset.index);
+                    postFiles.splice(idx, 1);
+                    renderPostPreview();
+                });
+            });
+        }
+
+        // ---------- Альбомы (фото) ----------
+        async function saveAlbum(album) {
+            await put('photoAlbums', album);
+            photoAlbums = await getAll('photoAlbums');
+            renderAlbums();
+        }
+
+        async function deleteAlbum(id) {
+            if (!confirm('Удалить альбом?')) return;
+            await del('photoAlbums', id);
+            photoAlbums = await getAll('photoAlbums');
+            if (openedPhotoAlbumId === id) openedPhotoAlbumId = null;
+            renderAlbums();
+        }
+
+        function openAlbum(id) {
+            openedPhotoAlbumId = id;
+            const album = photoAlbums.find(a => a.id === id);
+            if (album) {
+                renderAlbumDetail(album);
+            }
+            switchTab('photo');
+        }
+
+        async function handleAlbumFileUpload(albumId, files) {
+            const album = photoAlbums.find(a => a.id === albumId);
+            if (!album) return;
+            let loaded = 0;
+            for (const file of files) {
+                if (file.size > 20 * 1024 * 1024) {
+                    alert(`Файл ${file.name} превышает 20 МБ и будет пропущен.`);
+                    continue;
+                }
+                const reader = new FileReader();
+                reader.onload = async function(e) {
+                    album.photos.push(e.target.result);
+                    loaded++;
+                    if (loaded === files.length || (file === files[files.length - 1])) {
+                        await put('photoAlbums', album);
+                        photoAlbums = await getAll('photoAlbums');
+                        const updatedAlbum = photoAlbums.find(a => a.id === albumId);
+                        if (updatedAlbum) {
+                            renderAlbumDetail(updatedAlbum);
+                            renderAlbums();
+                        }
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        async function removePhotoFromAlbum(albumId, index) {
+            const album = photoAlbums.find(a => a.id === albumId);
+            if (!album) return;
+            album.photos.splice(index, 1);
+            await put('photoAlbums', album);
+            photoAlbums = await getAll('photoAlbums');
+            const updatedAlbum = photoAlbums.find(a => a.id === albumId);
+            if (updatedAlbum) {
+                renderAlbumDetail(updatedAlbum);
+                renderAlbums();
+            }
+        }
+
+        // ---------- Видеоальбомы ----------
+        async function saveVideoAlbum(album) {
+            await put('videoAlbums', album);
+            videoAlbums = await getAll('videoAlbums');
+            renderVideoAlbums();
+        }
+
+        async function deleteVideoAlbum(id) {
+            if (!confirm('Удалить видеоальбом?')) return;
+            await del('videoAlbums', id);
+            videoAlbums = await getAll('videoAlbums');
+            if (openedVideoAlbumId === id) openedVideoAlbumId = null;
+            renderVideoAlbums();
+        }
+
+        function openVideoAlbum(id) {
+            openedVideoAlbumId = id;
+            const album = videoAlbums.find(a => a.id === id);
+            if (album) {
+                renderVideoAlbumDetail(album);
+            }
+            switchTab('video');
+        }
+
+        async function handleVideoAlbumUpload(albumId, files) {
+            const album = videoAlbums.find(a => a.id === albumId);
+            if (!album) return;
+            let loaded = 0;
+            for (const file of files) {
+                if (file.size > 20 * 1024 * 1024) {
+                    alert(`Файл ${file.name} превышает 20 МБ и будет пропущен.`);
+                    continue;
+                }
+                const reader = new FileReader();
+                reader.onload = async function(e) {
+                    album.videos.push(e.target.result);
+                    loaded++;
+                    if (loaded === files.length || (file === files[files.length - 1])) {
+                        await put('videoAlbums', album);
+                        videoAlbums = await getAll('videoAlbums');
+                        const updatedAlbum = videoAlbums.find(a => a.id === albumId);
+                        if (updatedAlbum) {
+                            renderVideoAlbumDetail(updatedAlbum);
+                            renderVideoAlbums();
+                        }
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        async function removeVideoFromAlbum(albumId, index) {
+            const album = videoAlbums.find(a => a.id === albumId);
+            if (!album) return;
+            album.videos.splice(index, 1);
+            await put('videoAlbums', album);
+            videoAlbums = await getAll('videoAlbums');
+            const updatedAlbum = videoAlbums.find(a => a.id === albumId);
+            if (updatedAlbum) {
+                renderVideoAlbumDetail(updatedAlbum);
+                renderVideoAlbums();
+            }
+        }
+
+        // ---------- Посты ----------
+        async function savePost(post) {
+            await put('posts', post);
+            posts = await getAll('posts');
+            renderPosts();
+        }
+
+        async function deletePost(id) {
+            if (!confirm('Удалить пост?')) return;
+            await del('posts', id);
+            posts = await getAll('posts');
+            renderPosts();
+        }
+
+        // ---------- Ссылки ----------
+        async function saveLink(link) {
+            await put('links', link);
+            links = await getAll('links');
+            renderLinks();
+        }
+
+        async function deleteLink(id) {
+            if (!confirm('Удалить ссылку?')) return;
+            await del('links', id);
+            links = await getAll('links');
+            renderLinks();
+        }
+
+        // ---------- Обложка ----------
+        async function saveCover(data) {
+            if (data) {
+                await put('cover', { id: 'cover', data: data });
+            } else {
+                await del('cover', 'cover');
+            }
+            coverData = data;
+        }
+
+        // ---------- Вспомогательные ----------
+        function escapeHtml(str) {
+            if (!str) return '';
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // ---------- Запуск ----------
+        initApp();
+
+    })();
+</script>
+</body>
+</html>
